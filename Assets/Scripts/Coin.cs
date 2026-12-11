@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// A coin dropped by an enemy. The player picks it up by walking into it.
@@ -11,7 +12,7 @@ public class Coin : MonoBehaviour
 
     void Update()
     {
-        // TODO: Spin the coin around its y axis using the rotationSpeed variable.
+        transform.Rotate(Vector3.up * rotationSpeed * Time.deltaTime);
     }
 
     /// <summary>
@@ -20,6 +21,6 @@ public class Coin : MonoBehaviour
     public int GetValue()
     {
         // TODO: Return this coin's value instead of 0.
-        return 0;
+        return value;
     }
 }

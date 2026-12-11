@@ -36,10 +36,28 @@ public class GameManager : MonoBehaviour
         return instance;
     }
 
+    public GameObject GetPlayer()
+    {
+        GameObject player = GameObject.FindWithTag("Player");
+        return player;
+    }
+
+    public Transform GetPlayerTransform()
+    {
+        GameObject player = GameObject.FindWithTag("Player");
+        playerTransform = player.transform;
+        return playerTransform;
+    }
+
     void Start()
     {
         // TODO: Fill spawnLocations with every spawn point in the scene.
         //       Hint: Finding objects by their tag gives you GameObjects, but spawnLocations holds Transforms.
+        GameObject[] spawnPoints = GameObject.FindGameObjectsWithTag("SpawnPoint");
+        for(int i = 0; i < spawnPoints.Length; i++)
+        {
+            spawnLocations[i] = spawnPoints[i].transform;
+        }
     }
 
     void Update()
@@ -54,8 +72,13 @@ public class GameManager : MonoBehaviour
     public void AddScore(int value)
     {
         // TODO: Add value to the score and log it.
-
+        score += value;
+        Debug.Log("Score: " + score);
         // TODO: Call WinGame() when the score reaches winScore.
+        if (score >= winScore)
+        {
+            WinGame();
+        }
     }
 
     /// <summary>

@@ -80,8 +80,13 @@ public class ThirdPersonController : MonoBehaviour
     public void TakeDamage(int damage)
     {
         // TODO: Lower playerHealth by damage and log the new health.
-
+        playerHealth -= damage;
+        Debug.Log("Health: " + playerHealth);
         // TODO: Call Die() when playerHealth reaches zero or below.
+        if (playerHealth <= 0)
+        {
+            Die();
+        }
     }
 
     /// <summary>
@@ -90,6 +95,8 @@ public class ThirdPersonController : MonoBehaviour
     private void Die()
     {
         // TODO: Mark the player as dead and tell the GameManager the player died.
+
+        GameManager.GetInstance().PlayerDied();
     }
 
     public bool IsDead()
@@ -100,5 +107,11 @@ public class ThirdPersonController : MonoBehaviour
     private void OnTriggerEnter(Collider other)
     {
         // TODO: When the player walks into a coin, add its value to the GameManager's score and destroy the coin.
+        if (other.CompareTag("Coin"))
+        {
+            Coin coin = other.gameObject.GetComponent<Coin>();
+            GameManager.GetInstance().AddScore(coin.GetValue());
+            Destroy(coin.gameObject);
+        }
     }
 }

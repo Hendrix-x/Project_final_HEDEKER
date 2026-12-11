@@ -1,4 +1,6 @@
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.UIElements;
 
 /// <summary>
 /// Chases the player at a steady speed while always facing them.
@@ -21,9 +23,12 @@ public class Enemy : MonoBehaviour
         //       Hint: Lerp eases in and slows down near the target. Look for a Vector3 method
         //       that moves a fixed maximum distance each frame instead.
         //       Hint: Use the enemy's own height for the target position so it doesn't tilt or sink.
+        target = GameManager.GetInstance().GetPlayerTransform();
+        transform.Translate(Vector3.forward * speed * Time.deltaTime);
 
         // TODO: Make the enemy face the target.
         //       Hint: Transform has a method that turns an object to look at a position.
+        transform.rotation = Quaternion.LookRotation(target.position - transform.position);
     }
 
     /// <summary>
@@ -40,6 +45,11 @@ public class Enemy : MonoBehaviour
     public void TakeHit(int amount)
     {
         // TODO: Lower health by amount and call Die() when it reaches zero or below.
+        health -= amount;
+        if (health <= 0)
+        {
+            Die();
+        }
     }
 
     /// <summary>
@@ -48,10 +58,28 @@ public class Enemy : MonoBehaviour
     private void Die()
     {
         // TODO: Spawn the coinPrefab where the enemy is, then destroy the enemy.
+        Instantiate(coinPrefab, gameObject.transform);
+        Destroy(gameObject);
+    }
+
+    private void Die(bool shouldSpawnCoin)
+    {
+        // TODO: Spawn the coinPrefab where the enemy is, then destroy the enemy.
+        if (shouldSpawnCoin)
+        {
+            Instantiate(coinPrefab, gameObject.transform);
+        }
+        Destroy(gameObject);
     }
 
     private void OnCollisionEnter(Collision collision)
     {
         // TODO: When the enemy touches the player, deal damage to the player and destroy the enemy without dropping a coin.
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            ThirdPersonController player = collision.gameObject.GetComponent<ThirdPersonController>();
+            player.TakeDamage(damage);
+            Die(false);
+        }
     }
 }
